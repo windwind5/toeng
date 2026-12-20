@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>금일의 할일</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p class="eyebrow" id="today-label">금일</p>
+      <h1>금일의 할일</h1>
+      <p class="lede">적고, 끝내고, 지운다. 이 브라우저에만 저장됩니다.</p>
+    </header>
+
+    <button type="button" class="add-launch" id="open-add">새 할일 추가</button>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="할 일 필터">
+        <button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+        <button type="button" class="filter" data-filter="active" role="tab" aria-selected="false">진행</button>
+        <button type="button" class="filter" data-filter="done" role="tab" aria-selected="false">완료</button>
+      </div>
+      <p class="count" id="count" aria-live="polite">할 일 0개</p>
+    </div>
+
+    <ul class="list" id="list"></ul>
+
+    <footer class="foot">
+      <button type="button" class="text-btn" id="clear-done" hidden>완료된 항목 지우기</button>
+    </footer>
+  </div>
+
+  <template id="item-template">
+    <li class="item">
+      <label class="check">
+        <input type="checkbox" class="check-input">
+        <span class="check-box" aria-hidden="true"></span>
+      </label>
+      <div class="body">
+        <p class="title"></p>
+        <p class="meta">
+          <time class="due"></time>
+          <span class="detail"></span>
+        </p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn edit-btn" aria-label="수정">수정</button>
+        <button type="button" class="icon-btn delete-btn" aria-label="삭제">삭제</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog class="modal" id="todo-dialog" aria-labelledby="modal-title">
+    <form id="todo-form" autocomplete="off">
+      <header class="modal-head">
+        <h2 id="modal-title">새 할일</h2>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="닫기">닫기</button>
+      </header>
+      <label class="field">
+        <span>할 일</span>
+        <input id="field-title" type="text" maxlength="120" placeholder="무엇을 할까요?" required>
+      </label>
+      <label class="field">
+        <span>내용</span>
+        <textarea id="field-detail" maxlength="500" rows="4" placeholder="자세한 내용을 적어 주세요"></textarea>
+      </label>
+      <label class="field">
+        <span>날짜</span>
+        <input id="field-date" type="date" required>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="modal-cancel">취소</button>
+        <button type="submit" class="primary-btn" id="modal-submit">추가</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
